@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20문제 퀴즈</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+    }
+    .question {
+      margin-bottom: 20px;
+      padding: 15px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    .choices button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      font-size: 1em;
+    }
+    #nextBtn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1em;
+    }
+    #result {
+      font-size: 1.2em;
+      margin-top: 30px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>20문제 퀴즈</h1>
+  <div id="quiz-container">
+    <div id="question" class="question"></div>
+    <div id="choices" class="choices"></div>
+    <button id="nextBtn">다음</button>
+  </div>
+  <div id="result"></div>
+
+  <script>
+    const quizData = [
+      { question: "대한민국의 수도는 어디인가요?", choices: ["서울", "부산", "인천", "대전"], correct: "서울" },
+      { question: "2 + 2 = ?", choices: ["3", "4", "5", "6"], correct: "4" },
+      { question: "태양계의 가장 큰 행성은?", choices: ["지구", "화성", "목성", "금성"], correct: "목성" },
+      { question: "HTML은 무슨 약자인가요?", choices: ["Hyper Text Markup Language", "High Text Markup Language", "Hyperlinks and Text Markup Language", "Home Tool Markup Language"], correct: "Hyper Text Markup Language" },
+      { question: "빛의 속도는 대략 몇 km/s인가요?", choices: ["300,000", "150,000", "100,000", "1,000"], correct: "300,000" },
+      { question: "지구의 위성은 무엇인가요?", choices: ["화성", "태양", "달", "금성"], correct: "달" },
+      { question: "ATP는 무엇의 약자인가요?", choices: ["Adenosine Triphosphate", "Amino Triphosphate", "Adenine Tetra Phosphate", "Adenosine Trifluoride"], correct: "Adenosine Triphosphate" },
+      { question: "피타고라스 정리는 무엇인가요?", choices: ["a² + b² = c²", "a + b = c", "a² – b² = c²", "a² + b = c"], correct: "a² + b² = c²" },
+      { question: "지구의 대기는 주로 어떤 기체로 구성되나요?", choices: ["산소", "질소", "이산화탄소", "헬륨"], correct: "질소" },
+      { question: "프로그래밍 언어 Python을 만든 사람은?", choices: ["Guido van Rossum", "Dennis Ritchie", "Bjarne Stroustrup", "James Gosling"], correct: "Guido van Rossum" },
+      { question: "빛이 프리즘을 통과할 때 나타나는 현상은?", choices: ["회절", "굴절", "반사", "분산"], correct: "분산" },
+      { question: "전자와 양성자의 전하 부호는?", choices: ["전자(–), 양성자(+)", "전자(+), 양성자(–)", "둘 다 +", "둘 다 –"], correct: "전자(–), 양성자(+)" },
+      { question: "지구의 반지름은 약 몇 km인가요?", choices: ["6,400", "1,000", "10,000", "100,000"], correct: "6,400" },
+      { question: "AI의 약자는 무엇인가요?", choices: ["Artificial Intelligence", "Automated Internet", "Active Input", "Analog Interface"], correct: "Artificial Intelligence" },
+      { question: "빛의 속도 기호는?", choices: ["c", "v", "u", "w"], correct: "c" },
+      { question: "물의 화학식은?", choices: ["H2O", "CO2", "O2", "H2"], correct: "H2O" },
+      { question: "JavaScript 약자는?", choices: ["JS", "JAV", "SC", "JAVAS"], correct: "JS" },
+      { question: "1 킬로미터는 몇 미터인가요?", choices: ["100", "1,000", "10,000", "100,000"], correct: "1,000" },
+      { question: "인간의 평균 체온은 약 몇 도인가요?", choices: ["36.5°C", "30°C", "25°C", "40°C"], correct: "36.5°C" },
+      { question: "HTML 문서에서 웹 페이지의 제목은 어떤 태그로 감싸나요?", choices: ["<title>", "<head>", "<body>", "<header>"], correct: "<title>" }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const choicesEl = document.getElementById("choices");
+    const nextBtn = document.getElementById("nextBtn");
+    const resultEl = document.getElementById("result");
+    const quizContainer = document.getElementById("quiz-container");
+
+    function loadQuiz() {
+      const q = quizData[current];
+      questionEl.innerText = `Q${current+1}. ${q.question}`;
+      choicesEl.innerHTML = "";
+      q.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.innerText = choice;
+        btn.addEventListener("click", () => {
+          // 선택했을 때 버튼 비활성화 (중복 선택 방지)
+          Array.from(choicesEl.children).forEach(b => b.disabled = true);
+
+          if (choice === q.correct) {
+            score++;
+            btn
